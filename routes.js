@@ -1,0 +1,34 @@
+const express = require("express");
+const route = new express.Router();
+const userController = require("./controllers/userController");
+const bookController = require("./controllers/bookController");
+const jobController = require("./controllers/jobController");
+const jwtMiddleware = require("./middleware/jwtMiddleware");
+const multerConfig = require("./middleware/multerMiddleware");
+const pdfMulterConfig = require("./middleware/pdfMulterMiddleware");
+const jwtAdminMiddleware = require("./middleware/jwtAdminMiddleware");
+const applicationsController = require("./controllers/appController");
+
+route.post("/register", userController.registerController);
+route.post("/login", userController.loginController);
+route.post("/google-login", userController.googleLoginController);
+route.post("/add-book", jwtMiddleware, multerConfig.array("uploadImg", 3), bookController.addBookController);
+route.get("/all-home-books", bookController.getHomeBookController);
+route.get("/all-books", jwtMiddleware, bookController.getAllBookController);
+route.get("/view-book/:id", bookController.getOneBookController);
+route.get("/admin-all-books", jwtAdminMiddleware, bookController.getAllBooksAdminController);
+route.put("/admin-approve-book", jwtAdminMiddleware, bookController.approveBookController);
+route.get('/all-users', jwtAdminMiddleware, userController.getAllUserContoller);
+route.post("/add-job", jobController.addJobController);
+route.get("/all-jobs", jobController.getAllJobsController);
+route.delete("/delete-job/:id", jobController.deleteJobController);
+route.post("/apply-job", jwtMiddleware, pdfMulterConfig.single("resume"), applicationsController.addApplicationsController);
+route.get("/all-application", applicationsController.getAllApplicationController);
+route.put("/admin-profile-update", jwtAdminMiddleware, multerConfig.single("profile"), userController.editAdminProfileController);
+route.put("/user-profile-update", jwtMiddleware, multerConfig.single("profile"), userController.editUserProfileController);
+route.get("/all-sold-books", jwtMiddleware, bookController.getAllSoldBookController);
+route.get("/all-bought-books", jwtMiddleware, bookController.getAllBoughtBooksController);
+route.put("/make-payment", jwtMiddleware, bookController.makePaymentController);
+route.delete("/delete-profile-books/:id", jwtMiddleware, bookController.deleteProfileBookController);
+
+module.exports = route;
