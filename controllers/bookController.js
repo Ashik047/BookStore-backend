@@ -169,8 +169,8 @@ exports.makePaymentController = async (req, res) => {
             payment_method_types: ["card"],
             line_items: line_item,          // details of product that is purchased
             mode: "payment",
-            success_url: "http://localhost:5173/payment-success",
-            cancel_url: "http://localhost:5173/payment-error"       // on payment failure
+            success_url: "https://book-store-frontend-apa7.vercel.app/payment-success",
+            cancel_url: "https://book-store-frontend-apa7.vercel.app/payment-error"       // on payment failure
         });
         // console.log(session);
         res.status(200).json({ url: session.url });
